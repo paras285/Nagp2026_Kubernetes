@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: db-config
+  namespace: employee-ns
+data:
+  DB_HOST: "oracle-db"
+  DB_PORT: "1521"
+  DB_SERVICE: "XEPDB1"
+  DB_POOL_SIZE: "10"
+  DB_CONNECTION_TIMEOUT: "30000"

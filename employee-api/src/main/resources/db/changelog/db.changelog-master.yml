@@ -1,0 +1,96 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-employee-seq
+      author: nagp
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - not:
+            - sequenceExists:
+                sequenceName: EMPLOYEE_SEQ
+      changes:
+        - createSequence:
+            sequenceName: EMPLOYEE_SEQ
+            startValue: 1
+            incrementBy: 1
+
+  - changeSet:
+      id: 002-create-employees-table
+      author: nagp
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - not:
+            - tableExists:
+                tableName: EMPLOYEES
+      changes:
+        - createTable:
+            tableName: EMPLOYEES
+            columns:
+              - column:
+                  name: ID
+                  type: NUMBER(19,0)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: NAME
+                  type: VARCHAR2(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: EMAIL
+                  type: VARCHAR2(100)
+              - column:
+                  name: DEPARTMENT
+                  type: VARCHAR2(50)
+              - column:
+                  name: POSITION
+                  type: VARCHAR2(50)
+              - column:
+                  name: SALARY
+                  type: NUMBER(15,2)
+
+  - changeSet:
+      id: 003-unique-email
+      author: nagp
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - sqlCheck:
+            expectedResult: "0"
+            sql: "SELECT COUNT(1) FROM USER_CONSTRAINTS WHERE CONSTRAINT_NAME = 'UK_EMPLOYEES_EMAIL'"
+      changes:
+        - addUniqueConstraint:
+            tableName: EMPLOYEES
+            columnNames: EMAIL
+            constraintName: UK_EMPLOYEES_EMAIL
+
+  - changeSet:
+      id: 004-seed-employees
+      author: nagp
+      preConditions:
+        - onFail: MARK_RAN
+        - onError: HALT
+        - sqlCheck:
+            expectedResult: "0"
+            sql: "SELECT COUNT(1) FROM EMPLOYEES"
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO EMPLOYEES (ID, NAME, EMAIL, DEPARTMENT, POSITION, SALARY)
+              VALUES (EMPLOYEE_SEQ.NEXTVAL, 'John Doe', 'john.doe@example.com', 'Engineering', 'Senior Developer', 95000.00);
+              INSERT INTO EMPLOYEES (ID, NAME, EMAIL, DEPARTMENT, POSITION, SALARY)
+              VALUES (EMPLOYEE_SEQ.NEXTVAL, 'Jane Smith', 'jane.smith@example.com', 'Engineering', 'Tech Lead', 120000.00);
+              INSERT INTO EMPLOYEES (ID, NAME, EMAIL, DEPARTMENT, POSITION, SALARY)
+              VALUES (EMPLOYEE_SEQ.NEXTVAL, 'Bob Johnson', 'bob.johnson@example.com', 'Marketing', 'Marketing Manager', 85000.00);
+              INSERT INTO EMPLOYEES (ID, NAME, EMAIL, DEPARTMENT, POSITION, SALARY)
+              VALUES (EMPLOYEE_SEQ.NEXTVAL, 'Alice Williams', 'alice.williams@example.com', 'HR', 'HR Specialist', 65000.00);
+              INSERT INTO EMPLOYEES (ID, NAME, EMAIL, DEPARTMENT, POSITION, SALARY)
+              VALUES (EMPLOYEE_SEQ.NEXTVAL, 'Charlie Brown', 'charlie.brown@example.com', 'Engineering', 'DevOps Engineer', 90000.00);
+              INSERT INTO EMPLOYEES (ID, NAME, EMAIL, DEPARTMENT, POSITION, SALARY)
+              VALUES (EMPLOYEE_SEQ.NEXTVAL, 'Diana Prince', 'diana.prince@example.com', 'Sales', 'Sales Director', 110000.00);
+              INSERT INTO EMPLOYEES (ID, NAME, EMAIL, DEPARTMENT, POSITION, SALARY)
+              VALUES (EMPLOYEE_SEQ.NEXTVAL, 'Ethan Hunt', 'ethan.hunt@example.com', 'Security', 'Security Analyst', 80000.00);
+              INSERT INTO EMPLOYEES (ID, NAME, EMAIL, DEPARTMENT, POSITION, SALARY)
+              VALUES (EMPLOYEE_SEQ.NEXTVAL, 'Fiona Green', 'fiona.green@example.com', 'Finance', 'Financial Analyst', 78000.00);
