@@ -1,14 +1,3 @@
-# Kubernetes Manifests — employee-api Assignment
-
-Ready-to-apply YAML files. Follow the interactive path in [`GKE_STEP_BY_STEP_GUIDE.md`](../GKE_STEP_BY_STEP_GUIDE.md) (Steps 6–10) or use the fast deploy script below.
-
-## Quick deploy
-
-```powershell
-# From repo root, after GKE cluster is created and kubeconfig is set:
-.\k8s\deploy.ps1
-```
-
 ## Files
 
 | File | Purpose |
